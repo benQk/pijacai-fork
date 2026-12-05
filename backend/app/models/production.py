@@ -1,9 +1,9 @@
 # — izdelek, receptura, sestavine in nalog.
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from enum import Enum
 
-from sqlalchemy import Boolean, CheckConstraint, Date, Enum as SQLAlchemyEnum, ForeignKey, Index, Integer, Numeric, String, UniqueConstraint, false, text
+from sqlalchemy import Boolean, CheckConstraint, Date, DateTime, Enum as SQLAlchemyEnum, ForeignKey, Index, Integer, Numeric, String, UniqueConstraint, false, func, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -33,6 +33,7 @@ class Recipe(Base):
     version: Mapped[int] = mapped_column(Integer)
     output_qty: Mapped[Decimal] = mapped_column(Numeric(12, 3))
     active: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     items: Mapped[list["RecipeItem"]] = relationship(back_populates="recipe", order_by="RecipeItem.id")
 
 

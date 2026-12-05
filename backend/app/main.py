@@ -14,6 +14,7 @@ from app.api.users import router as users_router
 from app.api.inventory import router as inventory_router
 from app.api.stock import router as stock_router
 from app.api.orders import router as orders_router
+from app.api.recipes import router as recipes_router
 from app.api.batches import router as batches_router
 from app.api.quality import router as quality_router
 from app.api.traceability import router as traceability_router
@@ -35,6 +36,7 @@ app.include_router(users_router)
 app.include_router(inventory_router)
 app.include_router(stock_router)
 app.include_router(orders_router)
+app.include_router(recipes_router)
 app.include_router(batches_router)
 app.include_router(quality_router)
 app.include_router(traceability_router)

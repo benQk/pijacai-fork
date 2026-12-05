@@ -108,3 +108,48 @@ Workflow `.github/workflows/ci-cd.yml` se sproži ob vsakem pull requestu v vejo
 Veja `main` je zaščitena: spremembe se združujejo samo prek pull requestov,
 obvezne preverbe pa so `lint`, `build` in `test`. Pull requesta s padajočim
 cevovodom zato ni mogoče združiti.
+
+
+## Agentno programiranje
+
+### Orodje in model
+- Orodje: [OpenCode](https://opencode.ai), verzija 1.19.6 (preveri z `opencode --version`).
+- Model: brezplačni model Big Pickle prek OpenCode.
+- Ključ modela se shrani z ukazom `/connect` v lokalno datoteko v uporabniški
+  mapi (izven repozitorija). V repozitoriju ni nobenih skrivnosti.
+
+### Kako zaženem agenta na projektu
+1. Namestitev: `npm install -g opencode-ai` (potrebuješ Node.js).
+2. V korenu repozitorija zaženi `opencode`.
+3. V terminalu OpenCode vnesi `/connect`, izberi ponudnika in vnesi ključ,
+   nato z `/models` izberi model.
+4. Ne zaženi `/init` (prepisal bi `AGENTS.md`).
+5. Za testiranje strani z Playwright MCP mora teči aplikacija
+   (`docker compose up --build`) in biti nameščen Chromium
+   (`npx playwright install chromium`).
+
+### Pregled datotek za agenta
+| Datoteka | Namen |
+|---|---|
+| `AGENTS.md` | Navodila agentu: ukazi, struktura, konvencije, pravila, zaščitene datoteke |
+| `opencode.jsonc` | Nastavitve OpenCode: dovoljenja (varnost), formatter, MCP |
+| `.agents/skills/add-api-endpoint/SKILL.md` | Postopek za dodajanje API končne točke |
+| `.agents/skills/write-tests/SKILL.md` | Postopek za pisanje testov po konvencijah projekta |
+| `docs/specs/001-recipe-versions-api/` | Specifikacija (`spec.md`), načrt (`plan.md`) in naloge (`tasks.md`) |
+| `docs/specs/002-recipe-versions-ui/` | Specifikacija za uporabniški vmesnik |
+| `.github/pull_request_template.md` | Predloga za opis PR |
+
+### Varnost
+Dovoljenja so v `opencode.jsonc` in so povzeta v `AGENTS.md`: branje `.env` in
+zasebnih ključev je prepovedano, nevarni ukazi (npr. `rm -rf`, `git push --force`)
+so blokirani, spremembe migracij, CI in konfiguracije zahtevajo potrditev.
+Formatter se po urejanju datotek zažene samodejno.
+
+### MCP
+Konfiguriran je Playwright MCP (lokalno, brez žetonov), ki agentu omogoča
+testiranje strani v brskalniku. Povezavo preveriš z `opencode mcp list`.
+Podatkov za prijavo v aplikacijo agent ne hrani; vnese jih uporabnik.
+
+### Delo po specifikaciji
+`spec.md` (človek) → `plan.md` (agent, pregled človeka) → `tasks.md` (agent) →
+implementacija s testi → PR (zelen CI, ročni pregled).
