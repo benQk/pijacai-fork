@@ -34,6 +34,7 @@ Receptura izdelka. Ima verzije, zato sprememba ne vpliva na že izdelane šarže
 | version | celo število | unikatna kombinacija (product_id, version) |
 | output_qty | numeric(12,3) | pozitivna količina enot, ki nastane po eni izvedbi recepture |
 | active | boolean | privzeto false; delni enolični indeks dovoljuje največ eno aktivno verzijo na izdelek |
+| created_at | datum in čas s časovnim pasom | privzeto trenutni čas ob nastanku verzije |
 
 ### recipe_item
 | Polje | Tip | Opomba |
@@ -187,6 +188,7 @@ erDiagram
         int product_id FK
         int version
         boolean active
+        datetime created_at
     }
     RECIPE_ITEM {
         int id PK

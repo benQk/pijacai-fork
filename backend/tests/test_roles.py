@@ -151,9 +151,15 @@ def test_existing_api_routes_have_an_explicit_access_policy():
         ("GET", "/api/traceability/materials"),
         ("GET", "/api/traceability/lots"),
         ("GET", "/api/traceability/lot/{lot_id}"),
-        ("GET", "/api/batches"),
-        ("GET", "/api/batches/{batch_id}"),
-    }
+            ("GET", "/api/batches"),
+            ("GET", "/api/batches/{batch_id}"),
+            ("GET", "/api/lookup/recipe-products"),
+            ("GET", "/api/products/{product_id}/recipe-versions"),
+            ("GET", "/api/recipe-versions/{recipe_id}"),
+            ("POST", "/api/products/{product_id}/recipe-versions"),
+            ("POST", "/api/recipe-versions/{recipe_id}/save"),
+            ("POST", "/api/recipe-versions/{recipe_id}/activate"),
+        }
     implemented_routes = {
         (method, route.path)
         for route in app.routes
