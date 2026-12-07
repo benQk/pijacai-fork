@@ -8,7 +8,7 @@ description: Use when adding or fixing automated tests in Pijacai, including pyt
 ## Reference tests
 - Backend: `backend/tests/test_batches.py` and `backend/tests/conftest.py`
   (fixtures such as `inventory_db`, `TestClient`, `create_access_token`)
-- Frontend: `frontend/src/tests/batches-api.test.tsx`
+- Frontend: `frontend/tests/batches-api.test.ts`
 
 Reuse existing fixtures, mocks and helpers; do not add testing libraries.
 
@@ -28,7 +28,7 @@ Reuse existing fixtures, mocks and helpers; do not add testing libraries.
   Without it they are skipped: always state how many were skipped.
 - Never use production data or real credentials.
 
-## Frontend (Vitest, `frontend/src/tests/`)
+## Frontend (Vitest, `frontend/tests/`)
 - File name `<module>.test.tsx`; mock the API as in the reference test.
 - Test what the user sees: loading, success, error states, interactions.
 - Page access rules: use `canAccess` from `frontend/src/navigation.ts`.

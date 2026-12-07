@@ -35,6 +35,10 @@ export const pages: readonly Page[] = [
     description: "Povezave med šaržami in uporabljenimi serijami surovin.",
   },
   {
+    path: "/recepture", title: "Verzije receptur", roles: ["quality"],
+    description: "Pregled, urejanje in aktivacija verzij receptur.",
+  },
+  {
     path: "/uporabniki", title: "Uporabniki", roles: ["admin"],
     description: "Upravljanje uporabniških računov in njihovih vlog.",
   },

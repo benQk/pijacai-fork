@@ -14,13 +14,14 @@ vi.mock("../src/pages/Stock", () => ({ Stock: () => null }));
 vi.mock("../src/pages/Orders", () => ({ Orders: () => null }));
 vi.mock("../src/pages/Batches", () => ({ Batches: () => null }));
 vi.mock("../src/pages/Traceability", () => ({ Traceability: () => <p>Testni prikaz sledljivosti</p> }));
+vi.mock("../src/pages/RecipeVersions", () => ({ RecipeVersions: () => null }));
 
 // Pričakovanja iz US-03–US-15, ne iz konfiguracije navigacije.
 const permissions: Record<Role, string[]> = {
   warehouse: ["/prejem-surovin", "/zaloge"],
   planner: ["/nalogi", "/sledljivost"],
   operator: ["/nalogi", "/sarze"],
-  quality: ["/kontrola-kakovosti", "/sledljivost"],
+  quality: ["/kontrola-kakovosti", "/sledljivost", "/recepture"],
   admin: ["/uporabniki"],
 };
 const pageTitles: Record<string, string> = {
@@ -30,6 +31,7 @@ const pageTitles: Record<string, string> = {
   "/sarze": "Aktivne šarže",
   "/kontrola-kakovosti": "Šarže za kontrolo",
   "/sledljivost": "Sledljivost",
+  "/recepture": "Verzije receptur",
   "/uporabniki": "Uporabniki",
 };
 const roles = Object.keys(permissions) as Role[];
