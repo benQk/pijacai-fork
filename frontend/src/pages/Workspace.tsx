@@ -9,6 +9,7 @@ import { Stock } from "./Stock";
 import { Orders } from "./Orders";
 import { Batches } from "./Batches";
 import { Traceability } from "./Traceability";
+import { RecipeVersions } from "./RecipeVersions";
 
 export function Workspace({ user, onLogout }: { user: User; onLogout: () => void }) {
   const [path, setPath] = useState(readPagePath);
@@ -55,6 +56,7 @@ export function Workspace({ user, onLogout }: { user: User; onLogout: () => void
           {page.path === "/zaloge" && <Stock />}
           {page.path === "/nalogi" && <Orders role={user.role} />}
           {page.path === "/sledljivost" && <Traceability key={`${user.id}:${user.role}`} />}
+          {page.path === "/recepture" && <RecipeVersions />}
           {(page.path === "/sarze" || page.path === "/kontrola-kakovosti") && <Batches key={`${user.id}:${user.role}`} user={user} />}
         </section>
       ) : (

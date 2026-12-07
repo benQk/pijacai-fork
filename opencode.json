@@ -30,6 +30,9 @@
       "frontend/src/**": "allow",
       "frontend/tests/**": "allow",
       "docs/**": "allow",
+      "mcp-server/src/**": "allow",
+      "mcp-server/README.md": "allow",
+      "mcp-server/resources/**": "allow",
       "AGENTS.md": "ask",
       ".agents/**": "ask",
       "opencode.json": "ask",
@@ -96,14 +99,30 @@
     "webfetch": "ask",
     "websearch": "ask",
     "external_directory": "ask",
-    "playwright_*": "ask"
+    "playwright_*": "ask",
+    "pijacai_*": "ask",
+    "pijacai_list_recipe_products": "allow",
+    "pijacai_list_recipe_versions": "allow",
+    "Get-ChildItem Env:*": "deny",
+    "printenv*": "deny",
+    "*$env:PIJACAI*": "deny"
   },
   "mcp": {
     "playwright": {
       "type": "local",
-      "command": ["npx", "-y", "@playwright/mcp@X.Y.Z", "--isolated",
+      "command": ["npx", "-y", "@playwright/mcp@latest", "--isolated",
             "--allowed-origins=http://localhost:5174;http://localhost:8001"],
       "enabled": true
+    },
+    "pijacai": {
+      "type": "local",
+      "command": ["node", "mcp-server/dist/index.js"],
+      "enabled": true,
+      "environment": {
+        "PIJACAI_API_URL": "http://localhost:8001",
+        "PIJACAI_AGENT_EMAIL": "{env:PIJACAI_AGENT_EMAIL}",
+        "PIJACAI_AGENT_PASSWORD": "{env:PIJACAI_AGENT_PASSWORD}"
+      }
     }
   }
 }
